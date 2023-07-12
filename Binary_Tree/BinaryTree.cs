@@ -8,15 +8,15 @@ namespace Binary_Tree
 {
     class BinaryTree<T>
     {
-        private Node<T>? Root { get; set; }
+        private Node<T> Root { get; set; }
         private int Counter { get; set; } = 0;
-        private class Node<T>
+        private class Node<V>
         {
-            public T Data { get; set; }
-            public Node<T>? Left { get; set; }
-            public Node<T>? Right { get; set; }
+            public V Data { get; set; }
+            public Node<V> Left { get; set; }
+            public Node<V> Right { get; set; }
 
-            public Node(T _data)
+            public Node(V _data)
             {
                 Data = _data;
                 Left = null;
@@ -52,6 +52,18 @@ namespace Binary_Tree
             }
 
 
+        }
+
+        public void InOrderTriversal()
+        {
+            if (Root != null)
+                Root.InOrderTriversal();
+        }
+
+        public void PreOrdertriversal()
+        {
+            if (Root != null)
+                Root.PreOrdertriversal();
         }
 
         private void InsertNode(Node<T> treeNode, T value)
@@ -130,7 +142,7 @@ namespace Binary_Tree
             return false;
         }
 
-        private Node<T>? GetTreeNode(T value)
+        private Node<T> GetTreeNode(T value)
         {
             if (Root == null)
                 return null;
@@ -141,7 +153,7 @@ namespace Binary_Tree
 
         }
 
-        private Node<T>? GetTreeNode(Node<T> treeNode, T value)
+        private Node<T> GetTreeNode(Node<T> treeNode, T value)
         {
             if (Comparer<T>.Default.Compare(value, treeNode.Data) == 0)
                 return treeNode;
@@ -160,6 +172,14 @@ namespace Binary_Tree
             return null;
         }
 
+
+        public T FindMaxNode()
+        {
+            if (Root == null)
+                return default;
+
+            return Root.FindMax(Root).Data;
+        }
         private void RemoveNodeFromTree(Node<T> node)
         {
             if (node == null)
@@ -180,30 +200,22 @@ namespace Binary_Tree
             // node has one child
             else
             {
-                Node<T>? child = node.Right != null ? node.Right : node.Left;
+                Node<T> child = node.Right != null ? node.Right : node.Left;
                 node = child;
             }
 
         }
 
-        public T? FindMaxNode()
-        {
-            if (Root == null)
-                return default;
-
-            return Root.FindMax(Root).Data;
-        }
-
         public void DeleteNode(T value)
         {
-            Node<T>? node = GetTreeNode(value);
+            Node<T> node = GetTreeNode(value);
             if (node == null)
                 throw new Exception("node dont Exists");
 
             RemoveNodeFromTree(node);
         }
 
-        public T? SumOfAllKeys()
+        public T SumOfAllKeys()
         {
             if (typeof(T) != typeof(string) && typeof(T) != typeof(char))
             {
@@ -218,7 +230,7 @@ namespace Binary_Tree
 
         }
 
-        private T SumAllNodes(Node<T> node, T? sum)
+        private T SumAllNodes(Node<T> node, T sum)
         {
             if (node.Left != null)
                 sum += SumAllNodes(node.Left, node.Left.Data) as dynamic;
@@ -227,7 +239,7 @@ namespace Binary_Tree
             return sum;
         }
 
-        private void DisplayLess(Node<T>? node, T value)
+        private void DisplayLess(Node<T> node, T value)
         {
             if (Comparer<T>.Default.Compare(value, node.Data) > 0)
                 Console.WriteLine(node.Data);
@@ -239,28 +251,16 @@ namespace Binary_Tree
 
 
         }
-        private int MaxDepth(Node<T>? node)
-        {
-            if (node == null)
-                return 0;
-            int lDepth = MaxDepth(node.Left);
-            int rDepth = MaxDepth(node.Right);
-
-            if (lDepth > rDepth)
-                return lDepth + 1;
-            else
-                return rDepth + 1;
-        }
 
 
-        private bool balanced(Node<T>? node)
+        private bool balanced(Node<T> node)
         {
             if (node == null)
                 return false;
             int lDepth = MaxDepth(node.Left);
             int rDepth = MaxDepth(node.Right);
 
-            if (lDepth == rDepth)
+            if (Math.Abs(lDepth - rDepth) <=1 )
                 return true;
             else
                 return false;
@@ -273,11 +273,29 @@ namespace Binary_Tree
             return balanced(Root);
         }
 
+        private int MaxDepth(Node<T> node)
+        {
+            if (node == null)
+                return 0;
+            int lDepth = MaxDepth(node.Left);
+            int rDepth = MaxDepth(node.Right);
+
+            if (lDepth > rDepth)
+                return lDepth + 1;
+            else
+                return rDepth + 1;
+        }
         public int MaxLevelOfTree()
         {
             if (Root == null)
                 return 0;
             return MaxDepth(Root);
+        }
+        private Node<T> MaxLeft(Node<T> node)
+        {
+            if (node.Left != null)
+                MaxLeft(node.Left);
+            return node;
         }
         public void DisplayLess(T value)
         {
@@ -286,24 +304,8 @@ namespace Binary_Tree
             DisplayLess(Root, value);
 
         }
-        public void InOrderTriversal()
-        {
-            if (Root != null)
-                Root.InOrderTriversal();
-        }
 
-        public void PreOrdertriversal()
-        {
-            if (Root != null)
-                Root.PreOrdertriversal();
-        }
 
-        private Node<T> MaxLeft(Node<T> node)
-        {
-            if (node.Left != null)
-                MaxLeft(node.Left);
-            return node;
-        }
         public int Count()
         {
             return Counter;
